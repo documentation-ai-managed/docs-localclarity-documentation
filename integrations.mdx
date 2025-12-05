@@ -1,0 +1,69 @@
+---
+title: Integrations
+description: Connecting LocalClarity with other business systems and review platforms
+---
+
+<Columns cols={2}>
+  <Card title="Review Platforms" icon="link" href="#platforms">
+    Connect to Google, Yelp, Facebook, and 50+ other review sources.
+  </Card>
+  <Card title="Business Systems" icon="database" href="#systems">
+    Integrate with CRM, POS, and marketing automation platforms.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="API Integration" icon="code">
+    Use our REST API for custom integrations and data synchronization.
+    
+    ```javascript
+    const apiClient = {
+      baseURL: 'https://api.localclarity.com/v1',
+      headers: {
+        'Authorization': 'Bearer YOUR_API_KEY',
+        'Content-Type': 'application/json'
+      }
+    };
+    
+    // Fetch reviews
+    const reviews = await apiClient.get('/reviews', {
+      params: { location_id: '123', limit: 50 }
+    });
+    ```
+  </Tab>
+  <Tab title="Webhook Setup" icon="webhook">
+    Receive real-time notifications for new reviews and system events.
+    
+    <Callout kind="info">Webhooks support JSON payloads with full review data and metadata.</Callout>
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Choose Integration Type" icon="settings">
+    Select from pre-built connectors or custom API integration.
+  </Step>
+  <Step title="Authenticate" icon="key">
+    Configure API keys, OAuth credentials, or webhook endpoints.
+  </Step>
+  <Step title="Test Connection" icon="check-circle">
+    Verify data flow and handle any authentication issues.
+  </Step>
+  <Step title="Deploy & Monitor" icon="eye">
+    Enable the integration and monitor sync status.
+  </Step>
+</Steps>
+
+<Expandable title="Supported Platforms" default-open="true">
+  LocalClarity connects to major review platforms including Google My Business, Yelp, Facebook Reviews, TripAdvisor, and industry-specific directories. Our platform also supports custom review sources through API integration.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="CRM Integration" default-open="false">
+    Sync review data with Salesforce, HubSpot, and other CRM platforms for unified customer profiles.
+  </Expandable>
+  <Expandable title="Marketing Automation" default-open="false">
+    Connect with Mailchimp, Klaviyo, and similar tools to trigger email campaigns based on review events.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">Use our Zapier integration for no-code connections to hundreds of business apps.</Callout>

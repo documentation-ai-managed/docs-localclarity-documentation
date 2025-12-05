@@ -1,0 +1,80 @@
+---
+title: Analytics & Insights
+description: Deep dive into reputation analytics and customer feedback trends
+---
+
+<Columns cols={3}>
+  <Card title="Sentiment Trends" icon="trending-up" href="#sentiment">
+    Track customer sentiment over time and identify patterns across locations.
+  </Card>
+  <Card title="Rating Distribution" icon="pie-chart" href="#ratings">
+    Visualize rating breakdowns and compare performance across platforms.
+  </Card>
+  <Card title="Response Metrics" icon="message-circle" href="#responses">
+    Measure response effectiveness and customer engagement rates.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Reputation Score" icon="star">
+    Monitor your overall reputation score calculated from all review platforms.
+    
+    ```javascript
+    const reputationScore = {
+      overall: 4.2,
+      platforms: {
+        google: 4.1,
+        yelp: 4.3,
+        facebook: 4.0
+      },
+      trend: 'increasing'
+    };
+    ```
+  </Tab>
+  <Tab title="Location Performance" icon="map-pin">
+    Compare review performance across different business locations.
+    
+    <Callout kind="info">Location-based analytics help identify underperforming stores and target improvement efforts.</Callout>
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Set Up Dashboards" icon="settings">
+    Create custom dashboards with relevant KPIs and time ranges.
+  </Step>
+  <Step title="Configure Alerts" icon="bell">
+    Set up automated alerts for significant changes in reputation metrics.
+  </Step>
+  <Step title="Generate Reports" icon="file-text">
+    Export detailed reports for stakeholders and management.
+  </Step>
+  <Step title="Analyze Trends" icon="bar-chart">
+    Use advanced analytics to identify customer feedback patterns.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Analytics" default-open="true">
+  <Callout kind="success">Predictive analytics identify potential reputation risks before they impact your business.</Callout>
+  
+  LocalClarity's machine learning algorithms analyze review content to detect emerging trends, sentiment shifts, and competitive mentions. This helps businesses proactively address customer concerns and capitalize on positive feedback momentum.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Competitor Analysis" default-open="false">
+    Compare your reputation performance against competitors in the same geographic areas.
+  </Expandable>
+  <Expandable title="Seasonal Trends" default-open="false">
+    Identify seasonal patterns in customer feedback and adjust operations accordingly.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">Integrate analytics data with your CRM system for comprehensive customer insights.</Callout>
+
+```mermaid
+graph TD
+    A[Review Data] --> B[Sentiment Analysis]
+    B --> C[Trend Detection]
+    C --> D[Reputation Score]
+    D --> E[Actionable Insights]
+    E --> F[Business Improvements]
+```

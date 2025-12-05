@@ -1,0 +1,84 @@
+---
+title: Review Management
+description: Comprehensive guide to handling and responding to customer reviews across multiple locations
+---
+
+<Columns cols={2}>
+  <Card title="Automated Routing" icon="send" href="#routing">
+    Automatically route reviews to the appropriate team members based on location and content.
+  </Card>
+  <Card title="Response Templates" icon="file-text" href="#templates">
+    Use pre-built and custom response templates to ensure consistent, professional replies.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Dashboard Overview" icon="layout-dashboard">
+    The review dashboard displays all incoming reviews across locations with color-coded priority levels.
+    
+    ```javascript
+    const dashboardConfig = {
+      filters: {
+        rating: 'below_3_stars',
+        location: 'all',
+        timeframe: 'last_7_days'
+      },
+      sorting: 'newest_first'
+    };
+    ```
+  </Tab>
+  <Tab title="Bulk Actions" icon="list">
+    Select multiple reviews for bulk responses or status updates to save time.
+    
+    <Callout kind="info">Bulk actions support up to 50 reviews simultaneously.</Callout>
+  </Tab>
+</Tabs>
+
+<Steps>
+  <Step title="Review Incoming Reviews" icon="eye">
+    Monitor the review queue and prioritize based on rating and recency.
+  </Step>
+  <Step title="Generate Response" icon="edit">
+    Use AI-powered suggestions or select from response templates.
+    
+    <CodeGroup tabs="Template,Custom">
+      ```javascript
+      const templateResponse = {
+        type: 'thank_you_positive',
+        location: 'Downtown Store',
+        customMessage: 'Thank you for your 5-star review!'
+      };
+      ```
+      ```javascript
+      const customResponse = {
+        content: 'We appreciate your feedback and have addressed the concern you mentioned.',
+        tone: 'professional',
+        includeOffer: true
+      };
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Publish Response" icon="send">
+    Review and publish the response directly to the original platform.
+  </Step>
+  <Step title="Track Performance" icon="bar-chart">
+    Monitor response effectiveness and customer engagement metrics.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Features" default-open="true">
+  <Callout kind="success">AI-powered sentiment analysis helps identify urgent reviews requiring immediate attention.</Callout>
+  
+  LocalClarity's intelligent routing system can automatically assign reviews to specific team members based on location, review content keywords, or rating thresholds. For example, all 1-star reviews mentioning "service" can be routed to the customer service manager.
+</Expandable>
+
+<ExpandableGroup>
+  <Expandable title="Response Best Practices" default-open="false">
+    Always respond promptly (within 24 hours), personalize responses when possible, and use positive language even for negative reviews.
+  </Expandable>
+  <Expandable title="Escalation Workflows" default-open="false">
+    Set up automatic escalation for reviews below certain ratings or containing specific keywords.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">Enable review translation features for businesses serving international customers.</Callout>

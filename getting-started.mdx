@@ -1,0 +1,83 @@
+---
+title: Getting Started
+description: Step-by-step guide to set up and begin using LocalClarity for reputation management
+---
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up for a LocalClarity account at seoclarity.net and verify your business information.
+    
+    ```javascript
+    const signupData = {
+      businessName: 'Acme Retail Chain',
+      email: 'admin@acme.com',
+      locations: ['NYC Store', 'LA Store', 'Chicago Store']
+    };
+    ```
+  </Step>
+  <Step title="Add Locations" icon="map-pin">
+    Import your business locations from Google My Business or manually enter location details.
+    
+    <CodeGroup tabs="JSON,CSV">
+      ```json
+      [
+        {
+          "name": "Downtown Store",
+          "address": "123 Main St, NYC, NY 10001",
+          "phone": "+1-212-555-0123",
+          "website": "https://acme.com/downtown"
+        }
+      ]
+      ```
+      ```csv
+      Name,Address,City,State,Zip,Phone,Website
+      Downtown Store,123 Main St,New York,NY,10001,+1-212-555-0123,https://acme.com/downtown
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Connect Review Sources" icon="link">
+    Link your review platforms including Google, Yelp, Facebook, and others.
+    
+    <Callout kind="info">LocalClarity supports OAuth authentication for secure platform connections.</Callout>
+  </Step>
+  <Step title="Configure Alerts" icon="bell">
+    Set up notification preferences for new reviews, low ratings, and review trends.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Quick Setup" icon="zap">
+    For single-location businesses, complete setup in under 10 minutes with our guided onboarding wizard.
+    
+    <Expandable title="Setup Checklist" default-open="true">
+      - Account creation and verification
+      - Location import or manual entry
+      - Review platform connections
+      - Alert configuration
+      - Team member invitations
+    </Expandable>
+  </Tab>
+  <Tab title="Enterprise Setup" icon="building">
+    Multi-location enterprises can use our bulk import tools and API integrations for faster deployment.
+    
+    <Expandable title="Advanced Options" default-open="false">
+      - CSV bulk location import
+      - API-based location management
+      - Custom branding and workflows
+      - Multi-account management for agencies
+    </Expandable>
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">Enable automatic review syncing to ensure all new reviews appear in your LocalClarity dashboard immediately.</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Troubleshooting Common Issues" default-open="false">
+    If reviews aren't syncing, check your API permissions and ensure the review platform accounts are active.
+  </Expandable>
+  <Expandable title="Team Permissions" default-open="false">
+    Assign roles like Admin, Manager, or Responder to control access to different features and locations.
+  </Expandable>
+</ExpandableGroup>
+
+Once setup is complete, you'll have access to comprehensive reputation management tools. The dashboard provides real-time insights into your review performance across all locations, helping you identify trends and respond effectively to customer feedback.

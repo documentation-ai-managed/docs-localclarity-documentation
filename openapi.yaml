@@ -1,0 +1,162 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: LocalClarity API
+  license:
+    name: MIT
+servers:
+  - url: https://api.localclarity.com/v1
+paths:
+  /locations:
+    get:
+      summary: List all business locations
+      operationId: listLocations
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paged array of locations
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Locations'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new business location
+      operationId: createLocation
+      responses:
+        201:
+          description: Location created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /locations/{locationId}:
+    get:
+      summary: Get details for a specific location
+      operationId: getLocation
+      parameters:
+        - name: locationId
+          in: path
+          required: true
+          description: The unique identifier of the location
+          schema:
+            type: string
+      responses:
+        200:
+          description: Location details including review statistics
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Locations'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /reviews:
+    get:
+      summary: Retrieve reviews across all locations with filtering options
+      operationId: listReviews
+      parameters:
+        - name: location_id
+          in: query
+          description: Filter reviews by specific location
+          required: false
+          schema:
+            type: string
+        - name: rating
+          in: query
+          description: Filter by star rating (1-5)
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+      responses:
+        200:
+          description: A comprehensive list of reviews with metadata
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reviews'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Location:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        average_rating:
+          type: number
+          format: float
+    Locations:
+      type: array
+      items:
+        $ref: '#/components/schemas/Location'
+    Review:
+      required:
+        - id
+        - location_id
+        - rating
+      properties:
+        id:
+          type: string
+        location_id:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        content:
+          type: string
+        author:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    Reviews:
+      type: array
+      items:
+        $ref: '#/components/schemas/Review'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
